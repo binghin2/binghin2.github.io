@@ -1,0 +1,69 @@
+{
+ "checked_at": "2026-12-20T12:20:26+00:00",
+ "all_match": true,
+ "rows": [
+  {
+   "category": "cs.CL",
+   "month": "2018-06",
+   "arxiv_list": 304,
+   "ours": 304,
+   "url": "https://arxiv.org/list/cs.CL/2018-06?skip=0&show=25"
+  },
+  {
+   "category": "cs.CL",
+   "month": "2024-06",
+   "arxiv_list": 2388,
+   "ours": 2388,
+   "url": "https://arxiv.org/list/cs.CL/2024-06?skip=0&show=25"
+  },
+  {
+   "category": "cs.CL",
+   "month": "2026-10",
+   "arxiv_list": 3348,
+   "ours": 3348,
+   "url": "https://arxiv.org/list/cs.CL/2026-10?skip=0&show=25"
+  },
+  {
+   "category": "cs.CV",
+   "month": "2018-06",
+   "arxiv_list": 715,
+   "ours": 715,
+   "url": "https://arxiv.org/list/cs.CV/2018-06?skip=0&show=25"
+  },
+  {
+   "category": "cs.CV",
+   "month": "2024-06",
+   "arxiv_list": 2437,
+   "ours": 2437,
+   "url": "https://arxiv.org/list/cs.CV/2024-06?skip=0&show=25"
+  },
+  {
+   "category": "cs.CV",
+   "month": "2026-10",
+   "arxiv_list": 3940,
+   "ours": 3940,
+   "url": "https://arxiv.org/list/cs.CV/2026-10?skip=0&show=25"
+  },
+  {
+   "category": "cs.LG",
+   "month": "2018-06",
+   "arxiv_list": 920,
+   "ours": 920,
+   "url": "https://arxiv.org/list/cs.LG/2018-06?skip=0&show=25"
+  },
+  {
+   "category": "cs.LG",
+   "month": "2024-06",
+   "arxiv_list": 3624,
+   "ours": 3624,
+   "url": "https://arxiv.org/list/cs.LG/2024-06?skip=0&show=25"
+  },
+  {
+   "category": "cs.LG",
+   "month": "2026-10",
+   "arxiv_list": 6931,
+   "ours": 6931,
+   "url": "https://arxiv.org/list/cs.LG/2026-10?skip=0&show=25"
+  }
+ ]
+}
