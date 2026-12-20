@@ -33,8 +33,8 @@ export default defineConfig({
     inlineTocDeprecation(),
   ],
   i18n: {
-    locales: ["ko"],
-    defaultLocale: "ko",
+    locales: ["en", "ko"],
+    defaultLocale: "en",
     routing: {
       prefixDefaultLocale: false,
     },

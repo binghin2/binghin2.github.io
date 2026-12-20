@@ -34,7 +34,7 @@ const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
   resolveTimezone(postTimezone ?? config.site.timezone)
 );
 
-const date = datetime.format("YYYY년 M월 D일");
+const date = datetime.format(Astro.currentLocale === "ko" ? "YYYY년 M월 D일" : "MMM D, YYYY");
 ---
 
 <div

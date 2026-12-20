@@ -27,6 +27,15 @@ const pathWithoutTrailingSlash =
 
 const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
 
+// 언어 버튼: 같은 주소의 다른 언어판으로. 태그 이름과 페이지 번호는 언어마다 달라서 목록 첫 화면으로 보낸다
+const other = locale === "ko" ? "en" : "ko";
+const otherPath = currentPath.startsWith("/tags/")
+  ? "tags"
+  : /^\/posts\/\d+$/.test(currentPath)
+    ? "posts"
+    : currentPath.replace(/^\//, "");
+const langHref = getRelativeLocaleUrl(other, otherPath);
+
 const isActive = (path: string) => {
   const currentPathArray = currentPath.split("/").filter(p => p.trim());
   const pathArray = path.split("/").filter(p => p.trim());
@@ -53,6 +62,18 @@ const isActive = (path: string) => {
       class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
       {site.title}
+    </a>
+    <!-- 모바일: 언어 버튼은 메뉴 안이 아니라 머리말에 바로 보이게 -->
+    <a
+      href={langHref}
+      hreflang={other}
+      class="focus-outline hover:text-accent absolute end-12 top-6 px-1 text-sm font-semibold tracking-wide sm:hidden"
+      title={other === "ko" ? "한국어로 보기" : "View in English"}
+      aria-label={other === "ko" ? "한국어로 보기" : "View in English"}
+    >
+      <span class:list={[{ "text-accent": locale === "en", "opacity-50": locale !== "en" }]}>EN</span>
+      <span class="opacity-40">/</span>
+      <span class:list={[{ "text-accent": locale === "ko", "opacity-50": locale !== "ko" }]}>KO</span>
     </a>
     <nav
       id="nav-menu"
@@ -143,6 +164,19 @@ const isActive = (path: string) => {
             </li>
           )
         }
+        <li class="col-span-1 flex items-center justify-center max-sm:hidden">
+          <a
+            href={langHref}
+            hreflang={other}
+            class="focus-outline hover:text-accent px-1 text-sm font-semibold tracking-wide whitespace-nowrap"
+            title={other === "ko" ? "한국어로 보기" : "View in English"}
+            aria-label={other === "ko" ? "한국어로 보기" : "View in English"}
+          >
+            <span class:list={[{ "text-accent": locale === "en", "opacity-50": locale !== "en" }]}>EN</span>
+            <span class="opacity-40">/</span>
+            <span class:list={[{ "text-accent": locale === "ko", "opacity-50": locale !== "ko" }]}>KO</span>
+          </a>
+        </li>
         {
           features.lightAndDarkMode && (
             <li class="col-span-1 flex items-center justify-center">

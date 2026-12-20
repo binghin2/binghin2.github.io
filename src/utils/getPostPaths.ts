@@ -2,6 +2,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { BLOG_PATH } from "@/content.config";
 import { slugifyStr } from "./slugify";
 import config from "@/config";
+import { LOCALES } from "./locale";
 
 function getPostPathSegments(filePath: string | undefined): string[] {
   return (
@@ -11,6 +12,7 @@ function getPostPathSegments(filePath: string | undefined): string[] {
       .filter(path => path !== "")
       .filter(path => !path.startsWith("_"))
       .slice(0, -1)
+      .filter((path, i) => !(i === 0 && (LOCALES as readonly string[]).includes(path))) // 언어 폴더
       .map(segment => slugifyStr(segment)) ?? []
   );
 }

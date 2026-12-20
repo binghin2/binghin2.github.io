@@ -19,13 +19,14 @@ const { site } = config;
 
 const {
   title = site.title,
-  description = site.description,
+  description = SITE_DESC[Astro.currentLocale ?? site.lang] ?? site.description,
   ogImage = resolveDefaultOgImagePath(config),
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
-const rssHref = getAssetPath("rss.xml");
+const rssHref = getAssetPath(Astro.currentLocale === "ko" ? "ko/rss.xml" : "rss.xml");
+import { SITE_DESC } from "@/utils/locale";
 ---
 
 <!doctype html>

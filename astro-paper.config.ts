@@ -4,11 +4,11 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://binghin2.github.io/",
     title: "binghin2",
-    description: "AI·데이터·연구 기록",
+    description: "Notes on AI, data, and research",
     author: "binghin2",
     profile: "https://github.com/binghin2",
     ogImage: "default-og.jpg",
-    lang: "ko",
+    lang: "en",
     timezone: "Asia/Seoul",
     dir: "ltr",
   },

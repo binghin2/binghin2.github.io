@@ -1,0 +1,11 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import Page from "../../../tags/[tag]/[...page].astro";
+import { tagPagePaths } from "@/utils/locale";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  return tagPagePaths("ko", paginate);
+}
+---
+
+<Page {...Astro.props} />

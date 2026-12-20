@@ -1,0 +1,112 @@
+---
+title: "The word that vanished from AI papers: delve"
+pubDatetime: 2026-12-20T21:00:00+09:00
+description: "What 501,739 arXiv papers show about 9 'AI-sounding' words. delve peaked in March 2024 and has nearly disappeared."
+tags:
+  - AI buzzwords
+  - arXiv
+  - delve
+  - data
+---
+import Chart from "@/assets/posts/delve/chart_en.svg";
+
+## Summary
+
+- In 2022, <strong>1.44%</strong> of AI papers used at least one of 9 words often described as sounding like AI writing (yearly average).
+- After ChatGPT was released (2022-11), the share began climbing fast 4 months later, in March 2023, and reached <strong>11.95%</strong> (about 1 in 8 papers) in March 2024.
+- `delve` alone peaked at 1.58% in March 2024; in November 2026 it was <strong>0.020%</strong>.
+- All 9 words combined stood at <strong>0.98%</strong> in November 2026, below the 2022 average (1.44%).
+
+<div style="display:flex;justify-content:center;margin:1.5rem 0">
+  <iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/btzi9ajKpfg" title="The word that vanished from AI papers: delve (YouTube Short, Korean narration)" style={{border:0,borderRadius:"12px",maxWidth:"100%"}} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
+
+The Short above is narrated in Korean.
+
+## Full chart
+
+<figure style={{margin:"1.5rem 0"}}>
+  <Chart role="img" aria-label="Monthly share of papers mentioning 9 AI-sounding words (3-month moving average)" style={{width:"100%",height:"auto",color:"var(--foreground)"}} />
+  <figcaption>Share of arXiv cs.LG, cs.CV, and cs.CL papers whose title or abstract contains each word, 3-month moving average (2019-03 to 2026-11). The dashed line marks ChatGPT's release.</figcaption>
+</figure>
+
+## Method
+
+<strong>Data</strong>: We harvested every paper in arXiv's cs.LG, cs.CV, and cs.CL categories via OAI-PMH and used the <strong>501,739</strong> papers posted from 2019-01 to 2026-11.
+A paper's month comes from the first four digits of its arXiv ID (YYMM), and papers cross-listed in several categories are counted once.
+
+<strong>The 9 words and matching rules</strong>: We search the title and abstract, joined together, with the regular expressions below, ignoring case. `\b` is a word boundary, so `underscore` matches `underscores` and `underscored` but not the same letters inside a different word such as `underscorer`.
+
+```text
+delve             \bdelv(?:e|es|ing|ed)\b
+intricate         \bintricate\b
+meticulous        \bmeticulous\b
+commendable       \bcommendable\b
+showcasing        \bshowcasing\b
+pivotal           \bpivotal\b
+underscore        \bunderscor(?:e|es|ed|ing)\b
+innovative        \binnovative\b
+valuable insight  \bvaluable insights?\b
+```
+
+<strong>Mention rate</strong>: The share of that month's papers in which the word appears at least once. A paper counts once no matter how many times the word appears. <strong>Any of the 9</strong> is the share of papers that contain at least one of the nine words.
+
+<strong>3-month moving average</strong>: Monthly values are noisy, so each month is averaged with the two months before it. That is why the chart and the numbers start in 2019-03. Months with fewer than 30 matching papers are flagged in the CSV (for `delve`: 77 months between 2019-01 and 2026-11).
+
+<strong>Checking for missing papers</strong>: We compared our monthly paper counts with the totals on arXiv's listing pages. 9 of 9 matched (checked 2026-12-20 12:20 UTC).
+
+| Category | Month | arXiv listing | Our data | Match |
+|---|---|---:|---:|:---:|
+| cs.CL | [2018-06](https://arxiv.org/list/cs.CL/2018-06) | 304 | 304 | ✓ |
+| cs.CL | [2024-06](https://arxiv.org/list/cs.CL/2024-06) | 2,388 | 2,388 | ✓ |
+| cs.CL | [2026-10](https://arxiv.org/list/cs.CL/2026-10) | 3,348 | 3,348 | ✓ |
+| cs.CV | [2018-06](https://arxiv.org/list/cs.CV/2018-06) | 715 | 715 | ✓ |
+| cs.CV | [2024-06](https://arxiv.org/list/cs.CV/2024-06) | 2,437 | 2,437 | ✓ |
+| cs.CV | [2026-10](https://arxiv.org/list/cs.CV/2026-10) | 3,940 | 3,940 | ✓ |
+| cs.LG | [2018-06](https://arxiv.org/list/cs.LG/2018-06) | 920 | 920 | ✓ |
+| cs.LG | [2024-06](https://arxiv.org/list/cs.LG/2024-06) | 3,624 | 3,624 | ✓ |
+| cs.LG | [2026-10](https://arxiv.org/list/cs.LG/2026-10) | 6,931 | 6,931 | ✓ |
+
+## Results
+
+For any of the 9 words combined, the November 2026 value is lower even than the 2022 average, from before ChatGPT's release.
+
+How to read the table: the peak and November 2026 values are 3-month moving averages. The 2022 average is the number of papers that contained the word during 2022 divided by all papers that year (not an average of moving averages or of monthly rates).
+
+| Word | 2022 average | Peak (month) | November 2026 |
+|---|---:|---:|---:|
+| `delve` | 0.17% | 1.58% (2024-03) | 0.02% |
+| `intricate` | 0.24% | 2.08% (2024-01) | 0.17% |
+| `meticulous` | 0.03% | 0.23% (2024-09) | 0.01% |
+| `commendable` | 0.01% | 0.14% (2023-12) | 0.00% |
+| `showcasing` | 0.09% | 1.50% (2024-04) | 0.05% |
+| `pivotal` | 0.27% | 2.12% (2024-03) | 0.19% |
+| `underscore` | 0.13% | 3.51% (2025-06) | 0.39% |
+| `innovative` | 0.45% | 3.06% (2024-03) | 0.11% |
+| `valuable insight` | 0.10% | 1.29% (2025-01) | 0.06% |
+| <strong>Any of the 9</strong> | 1.44% | 11.95% (2024-03) | 0.98% |
+
+- Any of the 9 peaked in March 2024 (11.95%) and has since fallen to 0.98% in November 2026.
+- While `delve` declined, `underscore` rose from 2.86% in March 2024 to its peak of 3.51% in June 2025.
+
+## Limitations
+
+- <strong>We chose the word list.</strong> These are 9 words often described as sounding like AI writing; a different list could produce a differently shaped curve.
+- <strong>This data cannot tell us why.</strong> It shows when the words rose and fell, but not whether the cause was AI writing tools, changes in those tools, or authors deliberately avoiding the words.
+- <strong>There is a selection effect.</strong> These 9 words became known because they surged after ChatGPT, so measuring with this list tilts toward a large increase.
+- <strong>This data cannot filter out changes in arXiv's mix of fields and authors.</strong> If the fields and authors posting the most papers shift over time, word shares can shift too.
+- We looked only at titles and abstracts, not full texts. Long-standing title phrases such as "Delving into …" are counted as well.
+
+## Data
+
+- [style_words.csv](/data/delve/style_words.csv): monthly paper counts and, for each word, matching papers, mention rate, 3-month moving average, and a low-count flag (column names are in Korean: 언급률 = mention rate, 3개월평균 = 3-month average, 적음 = low count, 합집합 = any of the 9)
+- [verify_counts.json](/data/delve/verify_counts.json): results of the arXiv listing count check
+
+## References
+
+For background on why these words drew attention in connection with LLM writing, see the studies below.
+
+- Why Does ChatGPT "Delve" So Much? Exploring the Sources of Lexical Overrepresentation in Large Language Models — [arXiv:2412.11385](https://arxiv.org/abs/2412.11385)
+- Mapping the Increasing Use of LLMs in Scientific Papers — [arXiv:2404.01268](https://arxiv.org/abs/2404.01268)
+- Is ChatGPT Transforming Academics' Writing Style? — [arXiv:2404.08627](https://arxiv.org/abs/2404.08627)
+- Delving into LLM-assisted writing in biomedical publications through excess vocabulary — [arXiv:2406.07016](https://arxiv.org/abs/2406.07016)

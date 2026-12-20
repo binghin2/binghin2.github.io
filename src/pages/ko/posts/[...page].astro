@@ -1,0 +1,9 @@
+---
+import type { GetStaticPaths } from "astro";
+import Page from "../../posts/[...page].astro";
+import { postPagePaths } from "@/utils/locale";
+
+export const getStaticPaths = (async ({ paginate }) => postPagePaths("ko", paginate)) satisfies GetStaticPaths;
+---
+
+<Page {...Astro.props} />

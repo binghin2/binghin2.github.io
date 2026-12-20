@@ -1,12 +1,12 @@
 ---
-title: "소개"
-description: "이 블로그에 대해"
+title: "About"
+description: "About this blog"
 ---
 
-AI·데이터·연구 기록을 남기는 곳입니다.
+Notes on AI, data, and research.
 
-## 연재
+## Series
 
-- [AI 유행어](/tags/ai-유행어/) — arXiv 논문 데이터로 AI 분야 유행어의 흐름을 숫자로 봅니다. 짧은 버전은 YouTube 쇼츠로 올립니다.
+- [AI buzzwords](/tags/ai-buzzwords/) — tracking buzzwords in AI papers with arXiv data. Short versions go up as YouTube Shorts (in Korean).
 
-이 사이트는 [AstroPaper](https://github.com/satnaing/astro-paper) (MIT) 테마로 만들었습니다.
+Built with the [AstroPaper](https://github.com/satnaing/astro-paper) theme (MIT).
