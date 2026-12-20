@@ -1,6 +1,6 @@
 # binghin2.github.io
 
-arXiv 논문 데이터로 보는 AI 유행어와 기술 흐름 블로그 — https://binghin2.github.io
+AI·데이터·연구 기록 — https://binghin2.github.io
 
 - [Astro](https://astro.build) + [AstroPaper](https://github.com/satnaing/astro-paper) 테마 (MIT, `LICENSE`)
 - 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1, CDN)

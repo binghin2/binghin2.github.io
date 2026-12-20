@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://binghin2.github.io/",
     title: "binghin2",
-    description: "AI 논문 데이터로 보는 유행어와 기술의 흐름",
+    description: "AI·데이터·연구 기록",
     author: "binghin2",
     profile: "https://github.com/binghin2",
     ogImage: "default-og.jpg",
