@@ -25,7 +25,10 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [{ name: "github", url: "https://github.com/binghin2" }],
+  socials: [
+    { name: "github", url: "https://github.com/binghin2" },
+    { name: "linkedin", url: "https://www.linkedin.com/in/byunghyun-mo-698320334/" },
+  ],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
     { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
