@@ -1,0 +1,44 @@
+---
+title: "Ling-3.3-flash: 560B parameters, 25B at a time"
+pubDatetime: 2026-12-26T13:10:00+09:00
+description: "An open multimodal model with a 1M-token context. What improved over the previous version, and what it takes to run."
+tags:
+  - new models
+  - Hugging Face
+---
+
+## Summary
+
+- Ling-3.3-flash accepts text, images, and video. It has **560B** parameters in total but uses only **25B** for each token.
+- It can handle up to **1M tokens** of context at once.
+- "Flash" does not mean small: the card's 1M-context example runs on eight 141GB-class GPUs.
+
+This post summarizes the maker's [model card](https://huggingface.co/inclusionAI/Ling-3.3-flash). I have not run the model or reproduced its numbers. It entered the Hugging Face trending list at #29 in my 2026-12-26 snapshot; trending measures current attention, not quality.
+
+<div style="display:flex;justify-content:center;margin:1.5rem 0">
+  <iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/74JxYgmOsUk" title="Ling-3.3-flash, a model that takes text, images, and video (YouTube Short, Korean narration)" style={{border:0,borderRadius:"12px",maxWidth:"100%"}} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
+
+The Short above is narrated in Korean.
+
+## Why only 25B at a time
+
+It is a mixture-of-experts model. Most layers hold 512 specialist blocks, and 8 of them are activated for a given token. That lowers the computation per token, but all of the parameters still have to be stored, which is why the hardware requirement stays high.
+
+## What changed from Ling-3.2-flash
+
+The two versions have the same parameter scale.
+
+| Test | Ling-3.2-flash | Ling-3.3-flash |
+|---|---:|---:|
+| Artificial Analysis Intelligence Index v5.1.1 | 30 | 41 |
+| GDP.pdf: tasks meeting every requirement | 24.8% | 38.0% |
+| AA-Omniscience: accuracy | 31.8% | 34.0% |
+| AA-Omniscience: hallucination rate (lower is better) | 34.7% | 20.8% |
+
+On the factual test, the drop in made-up answers is much larger than the rise in correct ones. And on professional documents, it still misses at least one requirement in more than half of the tasks.
+
+## Reading the numbers with care
+
+- The card says the maker changed some benchmarks: it revised 32 of the 87 SkillsBench tasks and 28 of Toolathlon's 108. Those scores may not be comparable with results from the original versions.
+- The model is released under the MIT license, but most people will need a hosted service rather than their own computer.

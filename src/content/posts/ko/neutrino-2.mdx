@@ -1,0 +1,51 @@
+---
+title: "맥북 에어에서 초당 100토큰? Neutrino-2 모델 카드 읽기"
+pubDatetime: 2026-12-26T13:00:00+09:00
+description: "264억 파라미터 모델을 4.80GB로 줄인 Neutrino-2. 초당 100토큰의 조건과 점수가 떨어지는 곳을 정리했습니다."
+tags:
+  - 새 모델
+  - Hugging Face
+---
+
+## 요약
+
+- Neutrino-2는 Thinking Machines Lab의 264억 파라미터 모델 Inkling-2-Mini를 <strong>4.80GB</strong>로 압축한 모델입니다. 공식판은 19.53GB입니다.
+- 제작사 Fermion Research는 팬 없는 16GB 맥북 에어(M5)에서 <strong>초당 102.1토큰</strong>이 나온다고 밝혔습니다. 작은 보조 모델을 함께 쓴 값이고, 빼면 <strong>44.4토큰</strong>입니다.
+- 벤치마크 9개 평균은 88.01%에서 86.97%로 조금 떨어졌지만, 어려운 과학 문제는 85.61%에서 78.79%로 떨어졌습니다.
+
+이 글은 제작사가 올린 [모델 카드](https://huggingface.co/FermionResearch/Neutrino-2)를 정리한 것입니다. 모델을 직접 돌려 보거나 수치를 재현하지 않았습니다. 2026-12-25 스냅샷에서 Hugging Face 트렌딩 20위로 처음 보였는데, 트렌딩은 지금 받는 관심이지 성능 순위가 아닙니다.
+
+<div style="display:flex;justify-content:center;margin:1.5rem 0">
+  <iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/1i_COb1SNrE" title="맥북 에어에서 초당 100토큰? 오늘 뜬 AI 모델 (YouTube 쇼츠)" style={{border:0,borderRadius:"12px",maxWidth:"100%"}} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
+
+## 초당 100토큰의 조건
+
+이 속도는 추측 디코딩을 쓴 값입니다. 131MB짜리 작은 보조 모델이 다음 토큰을 미리 짐작하고, 본 모델이 맞는지 확인합니다.
+
+| 맥북 에어에서의 설정 | 초당 토큰 |
+|---|---:|
+| 보조 모델 함께 | 102.1 |
+| 보조 모델 함께, 수학 문제 | 80.5 |
+| 보조 모델 없이 | 44.4 |
+| CPU만 사용 | 17.3 |
+
+카드에 따르면 문맥이 32,768토큰을 넘으면 보조 모델이 빠집니다. 아주 긴 대화에서는 이 속도를 기대하기 어렵습니다.
+
+## 압축하면서 잃은 것
+
+| 벤치마크 | Neutrino-2 | 공식판 |
+|---|---:|---:|
+| 9개 평균 | 86.97% | 88.01% |
+| MATH-500 (수학) | 98.40% | 98.40% |
+| MMLU-Pro (종합 지식) | 82.20% | 84.05% |
+| IFEval (지시 따르기) | 89.65% | 92.98% |
+| GPQA-Diamond (어려운 과학) | 78.79% | 85.61% |
+
+평균만 보면 고르게 유지된 것 같지만 그렇지 않습니다. 수학은 그대로인데, 대학원 수준 과학 문제와 지시 따르기는 더 많이 떨어졌습니다.
+
+## 써 보기 전에
+
+- macOS 26 이상의 애플 실리콘 맥이나, 메모리 8GB 이상의 NVIDIA GPU가 필요합니다.
+- 일반적인 오픈소스 라이선스가 아닙니다. 연구·교육·개인 용도는 무료입니다. 매출과 투자금이 모두 100만 달러 미만인 조직은 등록하면 무료이고, 그보다 크면 상업 라이선스가 필요합니다.
+- 카드에는 10.87배 줄였다는 말도 나옵니다. 52.14GB인 16비트 원본과 비교한 값이고, 19.53GB 공식판과 비교하면 4.07배입니다.

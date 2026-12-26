@@ -1,0 +1,46 @@
+---
+title: "Describe a scene, get its timestamp: SenseNova-Decision-4B"
+pubDatetime: 2026-12-26T13:20:00+09:00
+description: "A 4B model that finds moments in a video or objects in a photo from a description. What it can do and what it misses."
+tags:
+  - new models
+  - Hugging Face
+---
+
+## Summary
+
+- Describe an event in words, and SenseNova-Decision-4B returns **when it starts and ends** in the video.
+- It can also find an object in a photo from a description, or pick an answer from a list of options.
+- It does not write text. The output is always a choice, a probability, a score, or a location.
+
+This post summarizes the maker's [model card](https://huggingface.co/sensenova/SenseNova-Decision-4B). I have not run the model or reproduced its numbers. It entered the Hugging Face trending list at #88 in my 2026-12-26 snapshot; trending measures current attention, not quality.
+
+<div style="display:flex;justify-content:center;margin:1.5rem 0">
+  <iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/r52aQxvburs" title="Describe a scene and AI finds it in the video (YouTube Short, Korean narration)" style={{border:0,borderRadius:"12px",maxWidth:"100%"}} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
+
+The Short above is narrated in Korean.
+
+## What it can do
+
+| Task | What you get back |
+|---|---|
+| Find a moment in a video | Start and end times in seconds |
+| Find an object in a photo | Coordinates of a box around it |
+| Multiple choice | The chosen option and a probability for each one |
+| True or false | The probability that the statement is true |
+
+One example in the card shows two similar bottles on a desk. The model tells apart the upright one and the one lying on its side from the description alone.
+
+## How accurate is it?
+
+For finding moments, the card reports 42 test questions. The predicted time span overlapped the correct one by 65.07% on average, and 69.05% of the predictions overlapped by at least half. In other words, it usually lands near the right moment, but the exact start and end can be off. With only 42 questions, the estimate itself is also rough.
+
+## Limits worth knowing
+
+- The code accepts videos of up to 3,600 seconds (one hour), but available memory may lower that in practice.
+- It samples frames instead of watching every one: up to 64 frames for clips of 180 seconds or less. Brief events and small objects can be missed.
+- A high probability does not guarantee a correct answer. The card recommends adding an "unknown" option when appropriate.
+- The main languages are Chinese and English, so results for Korean descriptions are unknown.
+
+The model is under Apache-2.0. The full weights are 9.09 GB, and the smallest compressed version is 2.763 GB plus a 0.672 GB vision file.

@@ -1,0 +1,53 @@
+---
+title: "100 tokens per second on a MacBook Air? Reading the Neutrino-2 card"
+pubDatetime: 2026-12-26T13:00:00+09:00
+description: "A 26.4B-parameter model squeezed into 4.80 GB. What the headline speed includes, and where accuracy drops."
+tags:
+  - new models
+  - Hugging Face
+---
+
+## Summary
+
+- Neutrino-2 compresses Inkling-2-Mini, a 26.4-billion-parameter model by Thinking Machines Lab, to **4.80 GB**. The official release is 19.53 GB.
+- Fermion Research reports **102.1 tokens per second** on a fanless 16 GB MacBook Air (M5). That figure uses a small helper model; without it, the speed is **44.4**.
+- The average over nine benchmarks falls only from 88.01% to 86.97%, but a hard science test falls from 85.61% to 78.79%.
+
+This post summarizes the maker's [model card](https://huggingface.co/FermionResearch/Neutrino-2). I have not run the model or reproduced its numbers. It entered the Hugging Face trending list at #20 in my 2026-12-25 snapshot; trending measures current attention, not quality.
+
+<div style="display:flex;justify-content:center;margin:1.5rem 0">
+  <iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/1i_COb1SNrE" title="100 tokens per second on a MacBook Air? (YouTube Short, Korean narration)" style={{border:0,borderRadius:"12px",maxWidth:"100%"}} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
+
+The Short above is narrated in Korean.
+
+## Where the 100 tokens per second comes from
+
+The headline number relies on speculative decoding: a small 131 MB head guesses the next tokens, and the main model checks them.
+
+| Setup on the MacBook Air | Tokens per second |
+|---|---:|
+| With the helper | 102.1 |
+| With the helper, math problems | 80.5 |
+| Without the helper | 44.4 |
+| CPU only | 17.3 |
+
+According to the card, the helper steps aside once the context passes 32,768 tokens, so very long conversations should not be expected to run at the headline speed.
+
+## What compression costs
+
+| Benchmark | Neutrino-2 | Official release |
+|---|---:|---:|
+| Average of nine | 86.97% | 88.01% |
+| MATH-500 | 98.40% | 98.40% |
+| MMLU-Pro | 82.20% | 84.05% |
+| IFEval (following instructions) | 89.65% | 92.98% |
+| GPQA-Diamond (hard science) | 78.79% | 85.61% |
+
+The average hides an uneven result. Math is unchanged, while graduate-level science questions and instruction following lose more.
+
+## Before you try it
+
+- It needs Apple silicon with macOS 26 or later, or an NVIDIA GPU with at least 8 GB of memory.
+- The weights are not under a standard open-source license. Research, education, and personal use are free. Organisations under US$1M in both revenue and funding can use it free after registering; larger ones need a commercial license.
+- The card also claims a 10.87× reduction. That compares against the 52.14 GB 16-bit weights; against the official 19.53 GB release it is 4.07×.
