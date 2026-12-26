@@ -119,6 +119,27 @@ import { SITE_DESC } from "@/utils/locale";
     <ClientRouter />
 
     <CustomHead {title} {description} />
+
+    <!--
+      방문 통계 (GoatCounter, 쿠키 없음). 첫 화면은 count.js가 세고, ClientRouter 이동은
+      페이지를 다시 불러오지 않으므로 after-swap에서 센다. 이동 때는 처음 유입 경로가 또 잡히지 않게 비운다.
+    -->
+    {
+      import.meta.env.PROD && (
+        <>
+          <script
+            is:inline
+            async
+            src="https://gc.zgo.at/count.js"
+            data-goatcounter="https://binghin2.goatcounter.com/count"
+          />
+          <script
+            is:inline
+            set:html={`window.__gcNav || (window.__gcNav = true, document.addEventListener("astro:after-swap", () => window.goatcounter?.count?.({ referrer: "" })));`}
+          />
+        </>
+      )
+    }
   </head>
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
