@@ -35,4 +35,4 @@ Kokoro did better on both English metrics but took longer to produce its first a
 ## Before you install
 Prebuilt packages require Python 3.12 or later. The runtime tries Apple Silicon’s Metal GPU backend, then hardware WebGPU, then CPU. Japanese needs an optional package. The 143 MB web bundle accepts presets or previously encoded voices.
 
-Pokka does not follow acting cues or sing. Long text should be split at sentence boundaries, which the standard generation and streaming APIs do automatically. Naturalness varies by language. The card says the pronunciation components have no GPL dependencies, but it does not specify an overall license.
+Pokka does not follow acting cues or sing. Long text should be split at sentence boundaries, which the standard generation and streaming APIs do automatically. Naturalness varies by language. The source code and model weights are released under the Apache License 2.0; third-party components and voice presets keep their own licenses.
