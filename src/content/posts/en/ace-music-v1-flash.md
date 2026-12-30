@@ -24,7 +24,7 @@ Flash can write the melody and chords first in ABC notation, a plain-text way to
 ## How Flash works and how it compares
 The Qwen3.5 2B language model runs the middle eight layers twice per token by default, using its 24 layers as 32 without adding a separate set of weights. A token is a unit of data the model processes.
 
-The maker reports first audio after 4.4 seconds on an RTX 5090. On an Apple M5 Max with 48 GB, using a score and 4-bit weights, first audio took 10.7 ± 1.4 seconds and a 220-second song took 55.4 ± 16.4 seconds to finish.
+The maker reports first audio after 4.4 seconds on an RTX 5090. On an Apple M5 Max with 48 GB, using a score and 4-bit weights, first audio took 10.7 ± 1.4 seconds and a 220-second song took 55.4 ± 16.4 seconds to finish. The M5 Max figures come from the maker's [results table on GitHub](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md).
 
 | WildSongBench metric | Flash | Flash with score | YuE2 with score |
 | --- | --- | --- | --- |
